@@ -1329,8 +1329,8 @@ function setMapLayer(type, btn) {
             });
         } catch (err) { showToast('❌ Erro ao carregar Sentinel-2', 'error'); setMapLayer('esri'); }
     } else {
-        tileLayer = L.tileLayer(ICONS.satellite, { attribution: '© Esri World Imagery', maxZoom: 19 }).addTo(map);
         if (indicator && indicatorText) {
+           tileLayer = L.tileLayer(ICONS.satellite, { attribution: '© Esri World Imagery', maxZoom: 18 }).addTo(map);
             indicator.classList.remove('sentinel');
             indicatorText.textContent = 'Esri — imagem de satélite';
         }
