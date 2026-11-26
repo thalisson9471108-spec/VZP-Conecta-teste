@@ -1679,9 +1679,15 @@ function createPinIcon(categoryId, isPending, name) {
         iconSize: [36, 44], iconAnchor: [18, 44], popupAnchor: [0, -40], tooltipAnchor: [0, -40]
     });
 }
-function initMap() {
-    map = L.map('map', { center: [CITY.lat, CITY.lng], zoom: CITY.zoom, zoomControl: false, attributionControl: true, preferCanvas: true });
-    tileLayer = L.tileLayer(ICONS.satellite, { attribution: '© Esri World Imagery', maxZoom: 19 }).addTo(map);
+function initMap() {map = L.map('map', { 
+    center: [CITY.lat, CITY.lng], 
+    zoom: CITY.zoom, 
+    minZoom: 13,
+    maxZoom: 18,
+    zoomControl: false, 
+    attributionControl: true, 
+    preferCanvas: true 
+});
     L.marker([CITY.lat, CITY.lng], {
         icon: L.divIcon({ className: 'custom-div-icon', html: '<div class="custom-pin city"><div class="custom-pin-body"><i class="fas fa-city"></i></div></div>', iconSize: [48, 58], iconAnchor: [24, 58] }),
         zIndexOffset: -100
